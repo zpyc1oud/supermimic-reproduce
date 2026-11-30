@@ -1,0 +1,292 @@
+{
+  "iteration": 7891,
+  "train_seconds": 0,
+  "seed": 789,
+  "arm": "bptt",
+  "imagined_objective": 6.715263247489929,
+  "mean_return": 0.5392054592259228,
+  "frame_weighted_return": 0.5672601394361799,
+  "failures": 17,
+  "clips": [
+    {
+      "motion": "dance1_subject1",
+      "reference_frames": 6574,
+      "simulated_steps": 5337,
+      "failed": true,
+      "normalized_return": 0.5204392075538635
+    },
+    {
+      "motion": "dance1_subject2",
+      "reference_frames": 6574,
+      "simulated_steps": 4370,
+      "failed": true,
+      "normalized_return": 0.33519747853279114
+    },
+    {
+      "motion": "dance1_subject3",
+      "reference_frames": 6574,
+      "simulated_steps": 6574,
+      "failed": false,
+      "normalized_return": 0.6807871460914612
+    },
+    {
+      "motion": "dance2_subject1",
+      "reference_frames": 11284,
+      "simulated_steps": 4475,
+      "failed": true,
+      "normalized_return": 0.23657359182834625
+    },
+    {
+      "motion": "dance2_subject2",
+      "reference_frames": 11284,
+      "simulated_steps": 11284,
+      "failed": false,
+      "normalized_return": 0.5706090331077576
+    },
+    {
+      "motion": "dance2_subject3",
+      "reference_frames": 11284,
+      "simulated_steps": 11284,
+      "failed": false,
+      "normalized_return": 0.6583746075630188
+    },
+    {
+      "motion": "dance2_subject4",
+      "reference_frames": 11284,
+      "simulated_steps": 2983,
+      "failed": true,
+      "normalized_return": 0.15417644381523132
+    },
+    {
+      "motion": "dance2_subject5",
+      "reference_frames": 11284,
+      "simulated_steps": 11284,
+      "failed": false,
+      "normalized_return": 0.6669440269470215
+    },
+    {
+      "motion": "fallAndGetUp1_subject1",
+      "reference_frames": 8411,
+      "simulated_steps": 446,
+      "failed": true,
+      "normalized_return": 0.028766721487045288
+    },
+    {
+      "motion": "fallAndGetUp1_subject4",
+      "reference_frames": 8411,
+      "simulated_steps": 1265,
+      "failed": true,
+      "normalized_return": 0.07032139599323273
+    },
+    {
+      "motion": "fallAndGetUp1_subject5",
+      "reference_frames": 8411,
+      "simulated_steps": 445,
+      "failed": true,
+      "normalized_return": 0.03483080491423607
+    },
+    {
+      "motion": "fallAndGetUp2_subject2",
+      "reference_frames": 8196,
+      "simulated_steps": 756,
+      "failed": true,
+      "normalized_return": 0.0504954569041729
+    },
+    {
+      "motion": "fallAndGetUp2_subject3",
+      "reference_frames": 8196,
+      "simulated_steps": 775,
+      "failed": true,
+      "normalized_return": 0.058949124068021774
+    },
+    {
+      "motion": "fallAndGetUp3_subject1",
+      "reference_frames": 5109,
+      "simulated_steps": 2081,
+      "failed": true,
+      "normalized_return": 0.2528769075870514
+    },
+    {
+      "motion": "fight1_subject2",
+      "reference_frames": 12244,
+      "simulated_steps": 1033,
+      "failed": true,
+      "normalized_return": 0.05163317918777466
+    },
+    {
+      "motion": "fight1_subject3",
+      "reference_frames": 12244,
+      "simulated_steps": 10900,
+      "failed": true,
+      "normalized_return": 0.5951725244522095
+    },
+    {
+      "motion": "fight1_subject5",
+      "reference_frames": 12244,
+      "simulated_steps": 12244,
+      "failed": false,
+      "normalized_return": 0.6825358867645264
+    },
+    {
+      "motion": "fightAndSports1_subject1",
+      "reference_frames": 12257,
+      "simulated_steps": 12257,
+      "failed": false,
+      "normalized_return": 0.6261323690414429
+    },
+    {
+      "motion": "fightAndSports1_subject4",
+      "reference_frames": 12257,
+      "simulated_steps": 12257,
+      "failed": false,
+      "normalized_return": 0.6148189902305603
+    },
+    {
+      "motion": "jumps1_subject1",
+      "reference_frames": 12222,
+      "simulated_steps": 7240,
+      "failed": true,
+      "normalized_return": 0.39790716767311096
+    },
+    {
+      "motion": "jumps1_subject2",
+      "reference_frames": 12222,
+      "simulated_steps": 10558,
+      "failed": true,
+      "normalized_return": 0.5810803771018982
+    },
+    {
+      "motion": "jumps1_subject5",
+      "reference_frames": 12222,
+      "simulated_steps": 12222,
+      "failed": false,
+      "normalized_return": 0.6755815744400024
+    },
+    {
+      "motion": "run1_subject2",
+      "reference_frames": 11891,
+      "simulated_steps": 11891,
+      "failed": false,
+      "normalized_return": 0.749038815498352
+    },
+    {
+      "motion": "run1_subject5",
+      "reference_frames": 11891,
+      "simulated_steps": 8528,
+      "failed": true,
+      "normalized_return": 0.5055715441703796
+    },
+    {
+      "motion": "run2_subject1",
+      "reference_frames": 12241,
+      "simulated_steps": 10946,
+      "failed": true,
+      "normalized_return": 0.6219558119773865
+    },
+    {
+      "motion": "run2_subject4",
+      "reference_frames": 12241,
+      "simulated_steps": 12241,
+      "failed": false,
+      "normalized_return": 0.7058152556419373
+    },
+    {
+      "motion": "sprint1_subject2",
+      "reference_frames": 13656,
+      "simulated_steps": 13656,
+      "failed": false,
+      "normalized_return": 0.7705507874488831
+    },
+    {
+      "motion": "sprint1_subject4",
+      "reference_frames": 13656,
+      "simulated_steps": 13656,
+      "failed": false,
+      "normalized_return": 0.73872971534729
+    },
+    {
+      "motion": "walk1_subject1",
+      "reference_frames": 13066,
+      "simulated_steps": 13066,
+      "failed": false,
+      "normalized_return": 0.7621492147445679
+    },
+    {
+      "motion": "walk1_subject2",
+      "reference_frames": 13066,
+      "simulated_steps": 13066,
+      "failed": false,
+      "normalized_return": 0.7741878628730774
+    },
+    {
+      "motion": "walk1_subject5",
+      "reference_frames": 13066,
+      "simulated_steps": 13066,
+      "failed": false,
+      "normalized_return": 0.7648670673370361
+    },
+    {
+      "motion": "walk2_subject1",
+      "reference_frames": 11909,
+      "simulated_steps": 11909,
+      "failed": false,
+      "normalized_return": 0.6951663494110107
+    },
+    {
+      "motion": "walk2_subject3",
+      "reference_frames": 11909,
+      "simulated_steps": 11909,
+      "failed": false,
+      "normalized_return": 0.7392345666885376
+    },
+    {
+      "motion": "walk2_subject4",
+      "reference_frames": 11909,
+      "simulated_steps": 11909,
+      "failed": false,
+      "normalized_return": 0.7679234147071838
+    },
+    {
+      "motion": "walk3_subject1",
+      "reference_frames": 12331,
+      "simulated_steps": 9343,
+      "failed": true,
+      "normalized_return": 0.5733935832977295
+    },
+    {
+      "motion": "walk3_subject2",
+      "reference_frames": 12331,
+      "simulated_steps": 12331,
+      "failed": false,
+      "normalized_return": 0.7912971377372742
+    },
+    {
+      "motion": "walk3_subject3",
+      "reference_frames": 12331,
+      "simulated_steps": 12331,
+      "failed": false,
+      "normalized_return": 0.7448018789291382
+    },
+    {
+      "motion": "walk3_subject4",
+      "reference_frames": 12331,
+      "simulated_steps": 12331,
+      "failed": false,
+      "normalized_return": 0.7409791350364685
+    },
+    {
+      "motion": "walk3_subject5",
+      "reference_frames": 12331,
+      "simulated_steps": 12331,
+      "failed": false,
+      "normalized_return": 0.7619390487670898
+    },
+    {
+      "motion": "walk4_subject1",
+      "reference_frames": 8196,
+      "simulated_steps": 8196,
+      "failed": false,
+      "normalized_return": 0.816413164138794
+    }
+  ]
+}

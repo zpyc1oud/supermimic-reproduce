@@ -18,6 +18,17 @@ Training completed on one H100 with 4,096 parallel environments, up to checkpoin
 
 ## Does the gradient direction matter?
 
+**The exact BPTT direction improved the learned-model objective in all three paired seeds. The improvement did not transfer to an advantage over the norm-matched control in MuJoCo.**
+
+| Outcome (mean over three paired seeds) | No update | Scrambled signs | BPTT | BPTT − scrambled |
+| --- | ---: | ---: | ---: | ---: |
+| Held-out imagined objective | 6.63113 | 6.63215 | **6.69283** | +0.06068 |
+| Full-clip MuJoCo normalized return | 0.51368 | **0.56131** | 0.53114 | −0.03017 |
+
+![Paired gradient intervention results](results/gradient/gradient_ablation.png)
+
+[Per-seed analysis and interpretation](results/gradient/gradient_analysis.md)
+
 The paired intervention starts all arms from the same checkpoint and freezes the world model and critic. For each of three paired seeds, the two update arms receive the same replay starts and rollout randomness over 24 updates at horizon 32. Both apply globally normalized parameter steps of length 0.02. The BPTT arm uses the computed gradient. The control randomizes its coordinate signs while preserving magnitudes. A third arm makes no updates. Outcomes are measured on separately sampled replay batches and on the full 40-clip MuJoCo benchmark. The analysis reports paired contrasts by seed. This local intervention tests the usefulness of gradient direction at one checkpoint, while a full learning-speed comparison against PPO would require a separate equal-budget training study.
 
 ## Reproducibility
