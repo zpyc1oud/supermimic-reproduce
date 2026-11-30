@@ -6,8 +6,11 @@ An independent training and evaluation study of SuperMimic for the Unitree G1. T
 | --- | ---: | ---: |
 | Paper reference at 1.2 h | 0.82 | — |
 | This run at 1.2 h (38,061 iterations) | **0.8494** | **0 / 40** |
+| Final checkpoint at 3 h (100,564 iterations) | **0.8757** | **0 / 40** |
 
-The [checkpoint table](results/lafan1/checkpoint_summary.csv) and [learning curve](results/lafan1/learning_curve.png) cover the 25 evaluations verified through iteration 92,000. The best score in this subset is 0.8694 with zero early terminations. The final checkpoint and gradient study are pending evaluation.
+Across all 28 evaluated checkpoints, the first observed score at or above 0.82 was 0.8210 at 0.793 h, with 2 early terminations. The first checkpoint with zero early terminations scored 0.8394 at iteration 28,000. The 1.2 h comparison is descriptive because the run uses a later source snapshot and a single training seed.
+
+[Checkpoint table](results/lafan1/checkpoint_summary.csv) · [Final per-motion scores](results/lafan1/000100564.csv) · [Four-motion reference vs. policy video](results/lafan1/tracking_comparison.mp4) · [Chinese summary](results/lafan1/report.md)
 
 ![Learning curve across verified LAFAN1 checkpoints](results/lafan1/learning_curve.png)
 
