@@ -10,7 +10,11 @@ An independent training and evaluation study of SuperMimic for the Unitree G1. T
 
 Across all 28 evaluated checkpoints, the first observed score at or above 0.82 was 0.8210 at 0.793 h, with 2 early terminations. The first checkpoint with zero early terminations scored 0.8394 at iteration 28,000. The 1.2 h comparison is descriptive because the run uses a later source snapshot and a single training seed.
 
-[Checkpoint table](results/lafan1/checkpoint_summary.csv) · [Final per-motion scores](results/lafan1/000100564.csv) · [Four-motion reference vs. policy video](results/lafan1/tracking_comparison.mp4) · [Chinese summary](results/lafan1/report.md)
+[Checkpoint table](results/lafan1/checkpoint_summary.csv) · [Final per-motion scores](results/lafan1/000100564.csv) · [Overlay video](results/lafan1/tracking_overlay.mp4) · [Side-by-side video](results/lafan1/tracking_comparison.mp4) · [Chinese summary](results/lafan1/report.md)
+
+The overlay shows the ground-truth reference in solid gold and the policy's actual MuJoCo motion in translucent blue. Both poses share the same camera, coordinates, and playback time.
+
+[![Overlay preview for run1_subject5](results/lafan1/tracking_overlay_preview.png)](results/lafan1/tracking_overlay.mp4)
 
 ![Learning curve across verified LAFAN1 checkpoints](results/lafan1/learning_curve.png)
 
