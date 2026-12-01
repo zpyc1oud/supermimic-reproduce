@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[font=small,labelfont=bf,hypcap=false]{caption}
+\definecolor{ink}{HTML}{182E43}
+\definecolor{muted}{HTML}{536975}
+\definecolor{accent}{HTML}{166B70}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Reproducing SuperMimic on LAFAN1}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{muted}SuperMimic on LAFAN1}
+\fancyhead[R]{\sffamily\small\color{muted}Reproduction report}
+\fancyfoot[R]{\sffamily\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovecaptionskip}{5pt}
+\newcommand{\repourl}{https://github.com/zpyc1oud/supermimic-reproduce}
+\newcommand{\artifacts}[2]{\href{\repourl/#1}{#2}}
+\newcommand{\shot}[2]{\begin{center}\includegraphics[width=#1\linewidth]{#2}\end{center}}
+
+\begin{document}
+\thispagestyle{empty}
+{\color{accent}\sffamily\small\bfseries INDEPENDENT REPRODUCTION REPORT}\par
+\vspace{4pt}
+{\color{ink}\bfseries\fontsize{31}{33}\selectfont Reproducing SuperMimic\\on LAFAN1\par}
+\vspace{5pt}
+{\large\color{muted}Single-GPU motion tracking and a paired gradient-direction ablation\par}
+\vspace{6pt}
+{\small 1 December 2026 \quad\textbar\quad \href{\repourl}{Code, evaluation records, and videos}}\par
+\vspace{4pt}
+{\color{accent}\rule{\linewidth}{.65pt}}
+
+\textbf{Abstract.} We reproduce the SuperMimic motion-tracking arm of Figure~4(a) on 40 G1-retargeted LAFAN1 clips. After three hours on one H100, the final policy reaches a mean normalized return of \textbf{0.8757} with \textbf{zero early terminations}. At 1.2 hours, the corresponding score is 0.8494. A separate matched-step intervention freezes the learned world model and critic while comparing backpropagation through time (BPTT) with a sign-randomized gradient control. BPTT improves the held-out imagined objective in all three pairs, but yields lower full-clip MuJoCo return than the randomized control in all three. The two outcomes distinguish improving the learned objective from improving full-clip tracking in the simulator.
+
+\section{Training and evaluation protocol}
+\textbf{Scope.} SuperMimic trains a policy with gradients through learned dynamics while collecting transitions from a physics simulator \cite{supermimic}. This report covers the LAFAN1 motion-tracking arm, plus a local analysis of its policy updates. The data consist of 441,140 frames at 50~Hz from 40 retargeted clips of LaFAN1 \cite{lafan}. Training and evaluation use the same clips, so the benchmark measures coverage of these motions.
+
+\textbf{Training.} We use the generalized-coordinate G1 task, 4,096 parallel environments, ten frames of proprioceptive history, and a 32-step imagined horizon. The world model learns from eight-step replay windows. The actor and critic use $\gamma=0.99$ and the critic uses GAE with $\lambda=0.95$. The launcher uses Adam at $2\times10^{-4}$ with cosine decay over 250,000 iterations to a multiplier of $0.03$. We stop at the three-hour budget, at iteration 100,564. A single full run uses seed 1234.
+
+\textbf{Scoring.} Each rollout starts from the first reference frame, with deterministic actions, no observation noise, and fixed simulation parameters including foot friction 1.0. For a clip of length $T_i$ with $\tau_i$ executed control steps, we compute
+\begin{equation}
+  R_i = \frac{\sum_{t=1}^{\tau_i} r_{i,t}}{T_i\,r_{\max}},\qquad
+  \bar R = \frac{1}{40}\sum_{i=1}^{40}R_i .
+\end{equation}
+Here $r_{\max}$ is the simulator reward ceiling per step, given by the sum of positive reward weights scaled by the control period. Keeping the full reference length in the denominator penalizes early termination. We count early terminations separately.
+
+\clearpage
+\section{LAFAN1 reproduction}
+The final checkpoint has the highest mean return of the 28 evaluated snapshots. The first measured checkpoint above 0.82 occurs at 0.793~h, and the first with no early terminations occurs at 0.909~h. These are the first \emph{observed} crossings on the saved-checkpoint grid. At the final checkpoint, individual returns range from 0.8258 to 0.9647 with a median of 0.8705.
+
+\begin{center}
+\captionof{table}{Selected evaluation checkpoints. The paper's 1.2~h reference is 0.82 \cite{supermimic}.}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Checkpoint & Iteration & Time (h) & Mean return & Early term. \\
+\midrule
+First observed $\bar R\geq 0.82$ & 24,000 & 0.793 & 0.8210 & 2/40 \\
+First with zero early terminations & 28,000 & 0.909 & 0.8394 & 0/40 \\
+Paper time match & 38,061 & 1.200 & 0.8494 & 0/40 \\
+Final & 100,564 & 3.000 & \textbf{0.8757} & \textbf{0/40} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\shot{1.0}{learning_curve.pdf}
+\captionof{figure}{Mean normalized return and early terminations across the 28 saved checkpoints. The dotted line marks 1.2~h. The horizontal dashed line is the paper's 0.82 reference.}
+
+\shot{.78}{../results/lafan1/tracking_overlay_preview.png}
+\captionof{figure}{Final-checkpoint running example. Solid gold denotes the reference, and translucent blue denotes the policy's MuJoCo trajectory at the same timestamp. \artifacts{blob/main/results/lafan1/tracking_overlay.mp4}{Watch the four-clip overlay video}.}
+
+\clearpage
+\section{Does BPTT benefit from its gradient direction?}
+\textbf{Intervention.} Starting from iteration 4,000, we freeze the learned dynamics, critic, and normalization statistics. Each pair shares the replay starts, rollout randomness, 32-step horizon, and 24 policy updates. Let $g=\nabla_\theta J_{\mathrm{WM}}$ be the gradient of the imagined objective at the current policy. We compare a normalized ascent step to a random-sign step with the same coordinate magnitudes before normalization:
+\begin{equation}
+\Delta\theta_{\mathrm{BPTT}}=0.02\,\frac{g}{\lVert g\rVert_2},\qquad
+\Delta\theta_{\mathrm{sign}}=0.02\,\frac{\epsilon\odot |g|}{\lVert g\rVert_2},\quad
+\epsilon_j\in\{-1,+1\}\text{ uniformly}.
+\end{equation}
+Each arm computes $g$ at its own current parameters as the policies diverge. A third arm retains the original policy. For each of three seeds, we score four separately sampled replay batches in the world model and all 40 full clips in MuJoCo. The imagined objective includes the critic bootstrap and has a different scale from normalized simulator return.
+
+\begin{center}
+\captionof{table}{Mean outcomes across three paired seeds. $\Delta$ denotes BPTT minus the sign-randomized control.}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Metric & No update & Random signs & BPTT & $\Delta$ \\
+\midrule
+Held-out imagined objective & 6.63113 & 6.63215 & \textbf{6.69283} & $+0.06068$ \\
+Full-clip MuJoCo return & 0.51368 & \textbf{0.56131} & 0.53114 & $-0.03017$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\shot{1.0}{gradient_ablation.pdf}
+\captionof{figure}{Each gray line connects results for a paired seed. Teal diamonds show the means. The vertical scales are specific to each metric.}
+\vspace{5pt}
+
+\textbf{Interpretation.} BPTT's imagined advantage over the randomized direction ranges from $+0.05815$ to $+0.06413$. In MuJoCo, BPTT beats the no-update arm in all three pairs but trails the matched control by $0.01778$ to $0.04177$. This establishes a local directional benefit for the learned objective under the intervention. The full-clip results do not establish that the same improvement transfers to the simulator, or that gradient direction explains SuperMimic's end-to-end efficiency advantage over PPO.
+
+\clearpage
+\section{Limitations and reproducibility}
+\textbf{Benchmark scope.} The 1.2~h result is a descriptive comparison to the published Figure~4(a) result. This study uses a later source snapshot and one training seed. We do not estimate variation across independently trained models. The benchmark evaluates the SuperMimic arm on LAFAN1. PPO baselines, BONES-SEED, hardware deployment, and performance on unseen motions are outside its scope.
+
+\textbf{Simulator repeatability.} Repeated evaluations of the identical no-update policy produced normalized returns from 0.50071 to 0.52379. Although action sampling and injected noise were disabled, the resulting full-clip trajectories were not identical. Evaluation order was fixed. The archived checkpoint series also spans H100 and RTX~4090 evaluation sessions. Small numerical differences and repeated rollout variation therefore matter when interpreting nearby scores. The present data do not separate this variation from the effects of model mismatch or the difference between the short training objective and full-clip evaluation.
+
+\textbf{Next experiment.} Repeat the intervention across independent world models and initial policies, counterbalance rollout order, and evaluate each arm with repeated, matched simulator resets on one device. For the broader learning-speed question, pair BPTT with an equal-budget PPO-WM or zeroth-order optimizer, and report both imagined environment steps and wall-clock time to the same simulator-return target.
+
+\textbf{Implementation.} The upstream SuperMimic snapshot is \texttt{abc124c1bd59}. Training used Python~3.13, PyTorch~2.10 (CUDA~12.8), MuJoCo~3.16, MuJoCo Warp~3.16, and Warp~1.19 (CUDA~12). The repository contains the training and evaluation launchers, the paired intervention, and the vector-figure generator. The dataset is not bundled.
+
+\begin{center}
+\small\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & Archive \\
+\midrule
+Checkpoint and final motion scores & \artifacts{tree/main/results/lafan1}{LAFAN1 records} \\
+Per-seed and per-motion intervention records & \artifacts{tree/main/results/gradient}{Gradient ablation records} \\
+Train, evaluate, and render & \artifacts{tree/main/protocol}{Protocol scripts} \\
+Report source and vector figures & \artifacts{tree/main/report}{LaTeX source and build instructions} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{supermimic} Q. Liao, Y. Shao, J. Long, K. Zakka, R. Horowitz, P. Abbeel, and K. Sreenath. SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model. \emph{CoRL}, 2026. \href{https://arxiv.org/abs/2610.28480}{arXiv:2610.28480}.
+\bibitem{lafan} F. G. Harvey, M. Yurick, D. Nowrouzezahrai, and C. Pal. Robust Motion In-betweening. \emph{ACM Transactions on Graphics}, 39(4), 2020. \href{https://doi.org/10.1145/3386569.3392480}{doi:10.1145/3386569.3392480}.
+\end{thebibliography}
+\end{document}

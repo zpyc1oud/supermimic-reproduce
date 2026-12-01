@@ -1,5 +1,7 @@
 # SuperMimic on LAFAN1
 
+[**Reproduction report (PDF)**](report/supermimic-reproduction.pdf) · [LaTeX source and build instructions](report/)
+
 An independent training and evaluation study of SuperMimic for the Unitree G1. The experiment uses all 40 LAFAN1 training motions (441,140 frames at 50 Hz) and follows the SuperMimic arm of Figure 4(a). [Paper](https://arxiv.org/abs/2610.28480) · [Upstream implementation](https://github.com/HybridRobotics/supermimic)
 
 | Training checkpoint | Mean normalized return ↑ | Early terminations ↓ |
